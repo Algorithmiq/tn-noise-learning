@@ -38,7 +38,7 @@ jobs:
         run: just coverage
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
@@ -48,6 +48,6 @@ jobs:
       # Secrets are not available to PRs from forks.
       - name: SonarQube Scan
         if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
